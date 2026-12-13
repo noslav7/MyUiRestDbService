@@ -12,12 +12,17 @@
     <hr/>
 
     <form th:action="@{/saveStudent}" th:object="${student}" method="POST">
+        <!--/* Имя студента, которое передаётся при сохранении формы. */-->
         <input type="text" th:field="*{name}" class="form-control col-4 mb-4" placeholder="Enter Name"/>
+        <!--/* Фамилия студента. */-->
         <input type="text" th:field="*{surname}" class="form-control col-4 mb-4" placeholder="Enter Surname"/>
+        <!--/* Название факультета студента. */-->
         <input type="text" th:field="*{faculty}" class="form-control col-4 mb-4" placeholder="Enter Faculty"/>
+        <!--/* Возраст студента в полных годах. Spring преобразует введённый текст в число. */-->
         <input type="text" th:field="*{age}" class="form-control col-4 mb-4" placeholder="Enter Age"/>
 
         <button type="submit" class="btn btn-primary col-2">Save</button>
+        <!--/* Идентификатор существующей записи. Для нового студента поле пустое. */-->
         <input type="hidden" th:field="*{id}"/>
     </form>
     <hr/>
