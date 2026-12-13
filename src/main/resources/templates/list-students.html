@@ -15,6 +15,7 @@
     <h3>List Students</h3>
     <hr/>
     <a th:href="@{/addStudentForm}" class="btn btn-primary">Add Student</a>
+    <a th:href="@{/groups}" class="btn btn-outline-primary">Study Groups</a>
     <br/><br/>
     <table class="table table-bordered table-striped" id="studentTable">
         <thead>
@@ -44,9 +45,11 @@
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script type="text/javascript" src="https://cdn.datatables.net/v/bs4/dt-1.10.25/datatables.min.js"></script>
 <script>
+    // После загрузки страницы подключает поиск, сортировку и разбиение списка студентов на страницы.
     $(document).ready(function () {
         $("#studentTable").DataTable({
             'aoColumnDefs': [{
+                // Столбец с кнопками редактирования и удаления исключён из сортировки.
                 'bSortable': false,
                 'aTargets': [-1]
             }]

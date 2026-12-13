@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Study Groups</title>
+    <link rel="stylesheet" href="https://cdn.datatables.net/v/bs4/dt-1.10.25/datatables.min.css"/>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css"
+          integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l"
+          crossorigin="anonymous"/>
+</head>
+<body>
+<div class="container">
+    <h3>Study Groups</h3>
+    <hr/>
+    <div class="mb-3">
+        <a th:href="@{/groups/add}" class="btn btn-primary">Add Study Group</a>
+        <a th:href="@{/list}" class="btn btn-outline-primary">Students</a>
+    </div>
+    <table class="table table-bordered table-striped" id="studyGroupTable">
+        <thead>
+        <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Faculty</th>
+            <th scope="col">Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="group : ${studyGroups}">
+            <td th:text="${group.name}"></td>
+            <td th:text="${group.faculty}"></td>
+            <td>
+                <a th:href="@{/groups/{id}/edit(id=${group.id})}" class="btn btn-info">Update</a>
+                <form th:action="@{/groups/{id}/delete(id=${group.id})}" method="post" class="d-inline-block ml-2">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://cdn.datatables.net/v/bs4/dt-1.10.25/datatables.min.js"></script>
+<script>
+    // После загрузки страницы подключает поиск, сортировку и разбиение списка групп на страницы.
+    $(function () {
+        $("#studyGroupTable").DataTable({
+            // Столбец с кнопками редактирования и удаления исключён из сортировки и поиска.
+            columnDefs: [{targets: -1, orderable: false, searchable: false}]
+        });
+    });
+</script>
+</body>
+</html>
